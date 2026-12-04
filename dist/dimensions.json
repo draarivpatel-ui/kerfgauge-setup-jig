@@ -1,0 +1,535 @@
+{
+  "artifacts": {
+    "expansion_wedge_key.stl": "30fef4bfb45fe4ec79456664fb886302d2884ac498c5dff610de13e87b6843b3",
+    "flex_featherboard.stl": "d58fd8361c9c1c5d847c3dc9a336f865cf27c336818dad138d4cc493daa8dfc3",
+    "setup_gauge_block.stl": "006fdf0090a844b7218e59e65a2d05ab75fa8313a8dc4664da5c08fdee2adb73",
+    "split_miter_runner.stl": "b58b7fa62a37ddbfa1d975b94ab51bf9e51cda08ccd4d35c60adfff49ad73242"
+  },
+  "assembly": {
+    "positiveRetention": "dovetail runner shoulders are 1.35 mm per side wider than the channel mouth; the closed x=3 mm channel end is the positive longitudinal stop",
+    "probes": [
+      {
+        "assembly": "runner-in-positive-retention-channel",
+        "intersectionVolumeMm3": 0.0,
+        "minimumGapMm": 0.0,
+        "runnerOriginMm": [
+          3.0,
+          30.0,
+          0.0
+        ]
+      },
+      {
+        "assembly": "wedge-at-clearance-insertion-position",
+        "intersectionVolumeMm3": 0.0,
+        "minimumGapMm": 0.484518,
+        "wedgeTipXInRunnerMm": 54.9
+      }
+    ],
+    "runnerInChannel": true,
+    "wedgeInRunnerAtInsertionPosition": true
+  },
+  "coordinateSystem": "right-handed millimetres; printable STL orientation has +Z upward and zmin=0",
+  "derived": {
+    "fingerFreeLengthMm": 48.0,
+    "fingerMaxStrainPercent": 1.458333,
+    "fingerMomentOfInertiaMm4": 8.049067,
+    "fingerSideMarginMm": 5.4,
+    "fingerSpanMm": 49.2,
+    "fingerStiffnessNPerMm": {
+      "PETG": 0.458524,
+      "PLA": 0.764207
+    },
+    "gaugeProfile": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        96.0,
+        0.0
+      ],
+      [
+        96.0,
+        12.0
+      ],
+      [
+        84.0,
+        12.0
+      ],
+      [
+        84.0,
+        10.0
+      ],
+      [
+        72.0,
+        10.0
+      ],
+      [
+        72.0,
+        8.0
+      ],
+      [
+        60.0,
+        8.0
+      ],
+      [
+        60.0,
+        6.0
+      ],
+      [
+        48.0,
+        6.0
+      ],
+      [
+        48.0,
+        5.0
+      ],
+      [
+        36.0,
+        5.0
+      ],
+      [
+        36.0,
+        4.0
+      ],
+      [
+        24.0,
+        4.0
+      ],
+      [
+        24.0,
+        3.0
+      ],
+      [
+        12.0,
+        3.0
+      ],
+      [
+        12.0,
+        2.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "positiveRetentionOverlapPerSideMm": 1.35,
+    "runnerChannelClearancePerSideMm": 0.35,
+    "runnerChannelOpeningClearancePerSideMm": 0.35,
+    "runnerChannelVerticalClearanceMm": 0.6,
+    "runnerCheekOutlinesMm": {
+      "lower": [
+        [
+          6.0,
+          -9.15
+        ],
+        [
+          92.0,
+          -9.15
+        ],
+        [
+          92.0,
+          -3.4
+        ],
+        [
+          6.0,
+          -0.7
+        ]
+      ],
+      "upper": [
+        [
+          6.0,
+          0.7
+        ],
+        [
+          92.0,
+          3.4
+        ],
+        [
+          92.0,
+          9.15
+        ],
+        [
+          6.0,
+          9.15
+        ]
+      ]
+    },
+    "runnerExpansionCapacityMm": 19.7,
+    "runnerExpansionMarginMm": 0.65,
+    "runnerProfileYzMm": [
+      [
+        -7.45,
+        0.0
+      ],
+      [
+        7.45,
+        0.0
+      ],
+      [
+        9.15,
+        4.0
+      ],
+      [
+        9.15,
+        7.6
+      ],
+      [
+        -9.15,
+        7.6
+      ],
+      [
+        -9.15,
+        4.0
+      ]
+    ],
+    "runnerSlotClearancePerSideMm": 0.375,
+    "wedgeOutlineMm": [
+      [
+        0.0,
+        -1.5
+      ],
+      [
+        74.0,
+        -4.1
+      ],
+      [
+        74.0,
+        4.1
+      ],
+      [
+        0.0,
+        1.5
+      ]
+    ]
+  },
+  "generator": {
+    "deterministic": true,
+    "geometryKernel": "manifold3d boolean union/subtraction",
+    "script": "cad/generate_kerfgauge.py"
+  },
+  "parameters": {
+    "feather": {
+      "baseHeight": 12.0,
+      "bodyWidth": 60.0,
+      "channelEndX": 23.0,
+      "channelMaximumWidth": 19.0,
+      "channelOpeningWidth": 15.6,
+      "channelShoulderZ": 4.0,
+      "channelStartX": 3.0,
+      "channelTopZ": 8.2,
+      "designDeflection": 8.0,
+      "fingerBottomZ": 9.2,
+      "fingerCount": 8,
+      "fingerFreeStartX": 22.0,
+      "fingerGap": 2.0,
+      "fingerRootX": 21.2,
+      "fingerThickness": 2.8,
+      "fingerTipX": 70.0,
+      "fingerWidth": 4.4,
+      "heelLength": 22.0,
+      "materials": {
+        "PETG": {
+          "modulus": 2100.0
+        },
+        "PLA": {
+          "modulus": 3500.0
+        }
+      },
+      "maxStrainPercent": 2.0
+    },
+    "gauge": {
+      "steps": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "treadDepth": 12.0,
+      "width": 32.0
+    },
+    "mechanism": {
+      "hardwareFree": true,
+      "zeroHardware": true
+    },
+    "mesh": {
+      "circleSegments": 64
+    },
+    "printer": {
+      "bedX": 180.0,
+      "bedY": 180.0,
+      "layerHeight": 0.2,
+      "minClearance": 0.35,
+      "minWallThickness": 2.4,
+      "nozzleDiameter": 0.4
+    },
+    "product": "KerfGauge & FlexFeather",
+    "runner": {
+      "bottomWidthRest": 14.9,
+      "bridgeLength": 7.0,
+      "cheekStartX": 6.0,
+      "height": 7.6,
+      "length": 92.0,
+      "maximumWidthRest": 18.3,
+      "minimumExpansionMargin": 0.3,
+      "mouthGap": 6.8,
+      "rootGap": 1.4,
+      "shoulderZ": 4.0,
+      "slotWidthNominal": 19.05
+    },
+    "schemaVersion": 2,
+    "units": "mm",
+    "wedge": {
+      "handleHeight": 12.0,
+      "handleLength": 8.0,
+      "handleWidth": 8.2,
+      "height": 7.2,
+      "insertionTipXInRunner": 54.9,
+      "length": 74.0,
+      "narrowWidth": 3.0,
+      "wideWidth": 8.2
+    }
+  },
+  "parts": {
+    "expansion_wedge_key.stl": {
+      "bytes": 1484,
+      "id": "tapered-expansion-wedge-key",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            82.0,
+            8.2,
+            12.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            82.0,
+            8.2,
+            12.0
+          ]
+        },
+        "bedContactAreaMm2": 479.999991,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 479.999991,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 2378.544331,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 3774.814123,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "30fef4bfb45fe4ec79456664fb886302d2884ac498c5dff610de13e87b6843b3",
+      "triangles": 28,
+      "useBboxMm": {
+        "max": [
+          82.0,
+          4.1,
+          12.0
+        ],
+        "min": [
+          0.0,
+          -4.1,
+          0.0
+        ],
+        "size": [
+          82.0,
+          8.2,
+          12.0
+        ]
+      },
+      "vertices": 16
+    },
+    "flex_featherboard.stl": {
+      "bytes": 9084,
+      "id": "flat-print-positive-retention-flex-featherboard",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            70.0,
+            60.0,
+            12.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            70.0,
+            60.0,
+            12.0
+          ]
+        },
+        "bedContactAreaMm2": 3009.599922,
+        "downwardFacingAreaAboveBedMm2": 165.157996,
+        "firstLayerAreaMm2": 3009.599922,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 10526.957835,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 17739.879742,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "d58fd8361c9c1c5d847c3dc9a336f865cf27c336818dad138d4cc493daa8dfc3",
+      "triangles": 180,
+      "useBboxMm": {
+        "max": [
+          70.0,
+          60.0,
+          12.0
+        ],
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          70.0,
+          60.0,
+          12.0
+        ]
+      },
+      "vertices": 92
+    },
+    "setup_gauge_block.stl": {
+      "bytes": 3484,
+      "id": "stepped-metric-setup-gauge",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            96.0,
+            32.0,
+            12.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            96.0,
+            32.0,
+            12.0
+          ]
+        },
+        "bedContactAreaMm2": 3072.0,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 3072.0,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 8112.0,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 19200.0,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "006fdf0090a844b7218e59e65a2d05ab75fa8313a8dc4664da5c08fdee2adb73",
+      "triangles": 68,
+      "useBboxMm": {
+        "max": [
+          96.0,
+          16.0,
+          12.0
+        ],
+        "min": [
+          0.0,
+          -16.0,
+          0.0
+        ],
+        "size": [
+          96.0,
+          32.0,
+          12.0
+        ]
+      },
+      "vertices": 36
+    },
+    "split_miter_runner.stl": {
+      "bytes": 1884,
+      "id": "split-dovetail-expanding-miter-runner",
+      "printMetrics": {
+        "bboxMm": {
+          "max": [
+            92.0,
+            18.299999,
+            7.6
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size": [
+            92.0,
+            18.299999,
+            7.6
+          ]
+        },
+        "bedContactAreaMm2": 1331.53866,
+        "downwardFacingAreaAboveBedMm2": 0.0,
+        "firstLayerAreaMm2": 1331.53866,
+        "firstLayerIslandCount": 1,
+        "firstLayerSliceZMm": 0.05,
+        "shellCount": 1,
+        "surfaceAreaMm2": 5343.846001,
+        "unsupportedHorizontalUndersideAreaMm2": 0.0,
+        "unsupportedOverhangAreaMm2": 0.0,
+        "volumeMm3": 9494.093891,
+        "watertight": true,
+        "windingConsistent": true,
+        "zMinMm": 0.0
+      },
+      "sha256": "b58b7fa62a37ddbfa1d975b94ab51bf9e51cda08ccd4d35c60adfff49ad73242",
+      "triangles": 36,
+      "useBboxMm": {
+        "max": [
+          92.0,
+          9.15,
+          7.6
+        ],
+        "min": [
+          0.0,
+          -9.15,
+          0.0
+        ],
+        "size": [
+          92.0,
+          18.3,
+          7.6
+        ]
+      },
+      "vertices": 20
+    }
+  },
+  "printContract": {
+    "featherboardPrintOrientation": "inverted from use orientation; every finger top plane is part of the connected z=0 first layer",
+    "firstLayerIslandCount": 1,
+    "singleShell": true,
+    "supportMaterialRequired": false,
+    "unsupportedHorizontalUndersideAreaMm2": 0.0,
+    "unsupportedOverhangAreaMm2": 0.0,
+    "watertightManifold": true,
+    "zMinMm": 0.0
+  },
+  "schema": "kerfgauge-flexfeather-dimensions/v2",
+  "units": "mm"
+}

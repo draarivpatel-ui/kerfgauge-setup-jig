@@ -1,14 +1,16 @@
 # KerfGauge & FlexFeather
 
-Parametric, zero-dependency, local-only geometry package for **KerfGauge & FlexFeather — Modular Blade-Height Setup Block & Compliant Miter-Slot Featherboard Jig**, prepared as a draft entry for the MakerWorld Jigs Contest.
+Parametric local CAD package for **KerfGauge & FlexFeather**, a modular blade-height setup block and compliant miter-slot featherboard jig kit.
 
-The printable kit contains:
+The v2 design corrects the audited mesh and printability defects in the first prototype:
 
-- a stepped metric blade-height and router-bit depth setup gauge with 2, 3, 4, 5, 6, 8, 10, and 12 mm datum lands;
-- a compliant flex-finger featherboard body with eight angled cantilever spring fingers;
-- a split expanding-wedge runner bar sized for a standard 19.05 mm (3/4 in) miter slot;
-- a separate tapered printed expansion key;
-- no screws, nuts, bolts, metal springs, magnets, adhesives, or other hardware in the core mechanism.
+- every printable STL is a manifold3d boolean solid with one watertight shell;
+- the featherboard is supplied inverted from its use orientation, so all eight flat fingers are part of the connected z=0 first layer;
+- all supplied print orientations have zmin 0, zero unsupported horizontal underside area, zero over-45 unsupported area, and one connected first-layer island;
+- the runner channel is now a positive dovetail retention channel rather than a friction-only rectangular opening;
+- the closed x=3 mm channel end is a positive longitudinal stop;
+- the SCAD assembly places the runner in the channel and the wedge in the runner instead of laying disconnected parts side by side;
+- `dimensions.json` records byte-reproducible artifact hashes, print metrics, and assembly interference probes.
 
 ## Status
 
@@ -16,9 +18,9 @@ This is a **procedural design prototype**. The repository contains generators, S
 
 ## Requirements
 
-- Node.js 18.17 or newer for generation, tests, and audits
-- OpenSCAD only if you want to inspect or customize the reference `.scad` model
-- No npm packages, CDN assets, network services, or external runtime dependencies
+- Python 3 with `numpy`, `manifold3d`, `trimesh`, and `shapely` for generation and mesh metrics
+- Node.js 18.17 or newer for tests and audits
+- OpenSCAD only for inspecting or modifying the reference model
 
 ## Quick start
 
@@ -28,90 +30,38 @@ npm run audit
 npm test
 ```
 
-Equivalent direct commands:
-
-```sh
-node src/generate.mjs
-node src/audit.mjs
-node --test
-```
-
-Generated binary STL files and `manifest.json` are written to `dist/`. Generation is deterministic: repeated runs with unchanged inputs produce identical bytes and SHA-256 hashes.
-
 ## Printable parts
 
-| File | Quantity for one kit | Function |
+| File | Quantity | Function |
 |---|---:|---|
-| `setup_gauge_block.stl` | 1 | Monolithic stepped 2/3/4/5/6/8/10/12 mm setup block |
-| `flex_featherboard.stl` | 1 | Featherboard heel, runner channel, and eight compliant angled fingers |
-| `split_miter_runner.stl` | 1 | Split 19.05 mm miter-slot runner with tapered expansion gap |
+| `setup_gauge_block.stl` | 1 | Stepped 2/3/4/5/6/8/10/12 mm setup block |
+| `flex_featherboard.stl` | 1 | Flat-print featherboard with eight compliant fingers and dovetail runner channel |
+| `split_miter_runner.stl` | 1 | Split expanding dovetail runner for a 19.05 mm miter slot |
 | `expansion_wedge_key.stl` | 1 | Printed tapered key that expands the split runner cheeks |
 
 ## Mechanical design contract
 
-Nominal values are defined in `src/params.mjs` and mirrored in `scad/kerfgauge_flexfeather.scad`:
-
-- gauge footprint: 96 × 32 mm;
-- gauge tread depth: 12 mm per datum;
-- featherboard body width: 60 mm;
-- finger count: 8;
-- finger width: 4.4 mm;
-- finger gap: 2.0 mm;
-- finger thickness: 2.8 mm;
+- gauge footprint: 96 x 32 mm;
+- finger count: 8, each 4.4 mm wide and 2.8 mm thick with 2.0 mm gaps;
 - audited cantilever free length: 48 mm;
-- design deflection: 8 mm;
-- maximum cantilever surface strain at design deflection: about 1.458%, below the 2.0% audit limit;
+- design deflection: 8 mm; ideal maximum surface strain about 1.458%;
 - standard miter-slot width: 19.05 mm;
-- unexpanded runner width: 18.30 mm, leaving 0.375 mm per side;
-- featherboard runner channel: 19.0 × 8.0 mm;
-- runner height: 7.6 mm, leaving 0.4 mm vertical channel clearance;
-- runner expansion capacity: 19.70 mm nominal, providing 0.65 mm width margin over the slot before cheek compliance and print variation;
-- minimum audited structural wall: 2.4 mm;
-- bed limit: 180 × 180 mm.
+- maximum unexpanded runner width: 18.30 mm, leaving 0.375 mm per side;
+- dovetail channel maximum width: 19.0 mm, giving 0.35 mm per-side clearance;
+- positive dovetail retention overlap: 1.35 mm per side;
+- runner vertical channel clearance: 0.6 mm;
+- nominal expansion capacity margin over the standard slot: 0.65 mm before compliance and print variation;
+- bed limit: 180 x 180 mm.
 
-The strict audit in `src/audit.mjs` checks these relationships plus watertight manifold edge topology, positive enclosed volume, degenerate triangles, required file presence, clearance ranges, cantilever strain, and bed fit.
+The strict audit checks single-shell watertightness, print orientation, support-free geometry, runner clearances, positive retention overlap, strain, expansion margin, and zero positive-volume interference in the nominal runner/channel and insertion-position wedge/runner assemblies.
 
-## Offline calculator
+## Print orientation
 
-Open `index.html` directly in a browser. It is intentionally self-contained and has no external scripts, fonts, images, stylesheets, or network calls. It provides:
-
-- kerf-loss and rough-stock layout estimates;
-- repeated cutting pitch calculations;
-- nearest 2–12 mm gauge-step selection;
-- rectangular cantilever stiffness using `k = 3·E·I / L³`;
-- maximum surface strain using `εmax = 3·t·δ / (2·L²)`;
-- PLA/PETG modulus presets;
-- an annotated geometry diagram.
-
-The calculator is a planning aid, not a substitute for measuring real kerf, test-flexing printed parts, or following the safety instructions supplied with woodworking machinery.
+Print every part exactly in the orientation supplied in `dist/`. In particular, `flex_featherboard.stl` is intentionally inverted from the use-oriented SCAD assembly. This is what places every finger flat in the first print layer. `split_miter_runner.stl` is also inverted so its retaining shoulder profile narrows upward instead of forming a support-requiring ledge.
 
 ## OpenSCAD model
 
-`scad/kerfgauge_flexfeather.scad` is a parametric reference implementation with a `part` selector:
-
-- `assembly`
-- `setup_gauge_block`
-- `flex_featherboard`
-- `split_miter_runner`
-- `expansion_wedge_key`
-
-The pure Node generator is the deterministic source of the included binary STL files. The OpenSCAD model is provided for inspection, remixing, and user customization.
-
-## Repository layout
-
-```text
-src/params.mjs       immutable design constants and derived mechanical formulas
-src/geometry.mjs     dependency-free mesh primitives and topology analysis
-src/stl.mjs          binary STL writer/parser and SHA-256 helpers
-src/parts.mjs        procedural printable-part construction
-src/generate.mjs     deterministic STL and manifest generator
-src/audit.mjs        strict mechanical, clearance, strain, manifold, volume, and bed-fit audit
-scad/                parametric OpenSCAD reference source
-test/                deterministic node:test suite
-index.html           offline interactive calculator and geometry diagram
-MAKERWORLD_LISTING.md gated draft listing copy
-dist/                generated binary STLs and manifest
-```
+`scad/kerfgauge_flexfeather.scad` is a parametric inspection reference. Its default `assembly` mode shows the use-oriented featherboard with the runner inserted in the dovetail channel and the wedge inserted at the clearance position. The Python manifold3d generator is the deterministic source of the binary STLs.
 
 ## Use and validation boundary
 

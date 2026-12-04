@@ -26,7 +26,7 @@ KerfGauge & FlexFeather is a modular printable setup-and-hold-down kit for small
 
 The second component is a compliant featherboard body. Eight independent fingers are angled along the feed direction and modeled as rectangular cantilever beams. At the audited 48 mm free length, 2.8 mm thickness, and 8 mm design deflection, the ideal maximum surface strain is approximately 1.458%, below the project's conservative 2.0% audit limit for PLA and PETG design screening. The offline calculator exposes the exact beam equations so users can inspect the assumptions rather than treating the part as a mystery spring.
 
-The third component is a split runner sized for a standard 19.05 mm miter slot. At rest it is 18.30 mm wide, leaving 0.375 mm per side for insertion. A tapered central gap receives the printed expansion key. Driving the key spreads the two cheeks outward; nominal expansion capacity is 19.70 mm before accounting for cheek compliance, print variation, or slot tolerance. No screws, nuts, bolts, metal springs, magnets, or adhesives are required by the core mechanism.
+The third component is a split runner sized for a standard 19.05 mm miter slot. The v2 runner and featherboard channel use positive dovetail retention geometry plus a positive longitudinal channel stop rather than relying on a loose rectangular friction fit. At rest it is 18.30 mm wide, leaving 0.375 mm per side for insertion. A tapered central gap receives the printed expansion key. Driving the key spreads the two cheeks outward; nominal expansion capacity is 19.70 mm before accounting for cheek compliance, print variation, or slot tolerance. No screws, nuts, bolts, metal springs, magnets, or adhesives are required by the core mechanism.
 
 ## Design status and honesty notice
 
@@ -41,8 +41,8 @@ Print parts separately in the orientations supplied by the generated STL files:
 | Part | Quantity | Draft material | Notes |
 |---|---:|---|---|
 | `setup_gauge_block.stl` | 1 | PLA or PETG | Flat on bed; verify step heights with calipers |
-| `flex_featherboard.stl` | 1 | PETG preferred | Inspect finger roots; flex gradually on scrap before use |
-| `split_miter_runner.stl` | 1 | PETG preferred | Confirm free sliding in the actual miter slot |
+| `flex_featherboard.stl` | 1 | PETG preferred | Print in the supplied inverted flat-finger orientation; inspect finger roots and flex gradually on scrap before use |
+| `split_miter_runner.stl` | 1 | PETG preferred | Print in the supplied inverted orientation; confirm free sliding and positive dovetail retention in the actual channel and slot |
 | `expansion_wedge_key.stl` | 1 | PETG or PLA | Test insertion gradually; do not force a seized wedge |
 
 Draft starting point: 0.2 mm layers, 0.4 mm nozzle, 4 walls, 30–50% gyroid or cubic infill. These are starting settings only, not validated print instructions.
@@ -66,7 +66,7 @@ Do not upload machine-local paths, personal information, generated audit logs as
 - [ ] Print all parts exactly as oriented or document deliberate reorientation.
 - [ ] Measure all eight gauge step heights with calibrated calipers or a trusted reference.
 - [ ] Measure runner rest width, expansion behavior, and actual miter-slot width.
-- [ ] Confirm that the wedge inserts and releases without cracking or permanent deformation.
+- [ ] Confirm that the wedge inserts and releases without cracking or permanent deformation, and verify the dovetail runner cannot pull vertically out of the channel.
 - [ ] Flex every featherboard finger gradually on scrap and inspect the roots.
 - [ ] Verify that the runner remains positively retained in the actual slot before considering any use near machinery.
 - [ ] Capture the three mandatory real in-hand photographs.
