@@ -58,9 +58,9 @@ Nominal values are defined in `src/params.mjs` and mirrored in `scad/kerfgauge_f
 - finger width: 4.4 mm;
 - finger gap: 2.0 mm;
 - finger thickness: 2.8 mm;
-- audited cantilever free length: 54 mm;
+- audited cantilever free length: 48 mm;
 - design deflection: 8 mm;
-- maximum cantilever surface strain at design deflection: about 1.152%, below the 2.0% audit limit;
+- maximum cantilever surface strain at design deflection: about 1.458%, below the 2.0% audit limit;
 - standard miter-slot width: 19.05 mm;
 - unexpanded runner width: 18.30 mm, leaving 0.375 mm per side;
 - featherboard runner channel: 19.0 × 8.0 mm;

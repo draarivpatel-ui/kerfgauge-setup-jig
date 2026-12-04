@@ -25,7 +25,7 @@
 <h3>FlexFeather cantilever</h3>
 <div class="row"><div><label for="modulus">Material modulus E (MPa)</label><input id="modulus" type="number" min="500" max="6000" step="10" value="3500"></div><div><label for="thickness">Finger thickness t (mm)</label><input id="thickness" type="number" min="1" max="8" step="0.05" value="2.8"></div></div>
 <button type="button" data-e="3500">PLA preset</button><button type="button" data-e="2100">PETG preset</button>
-<div class="row"><div><label for="width">Finger width b (mm)</label><input id="width" type="number" min="1" max="20" step="0.05" value="4.4"></div><div><label for="length">Free length L (mm)</label><input id="length" type="number" min="10" max="120" step="0.5" value="54"></div></div>
+<div class="row"><div><label for="width">Finger width b (mm)</label><input id="width" type="number" min="1" max="20" step="0.05" value="4.4"></div><div><label for="length">Free length L (mm)</label><input id="length" type="number" min="10" max="120" step="0.5" value="48"></div></div>
 <div class="row"><div><label for="deflection">Design deflection δ (mm)</label><input id="deflection" type="number" min="0" max="25" step="0.1" value="8"></div><div><label for="fingerCount">Active fingers</label><input id="fingerCount" type="number" min="1" max="12" step="1" value="8"></div></div>
 <p class="small muted">Cantilever equations: <code>I = b·t³/12</code>, <code>k = 3·E·I / L³</code>, <code>εmax = 3·t·δ / (2·L²)</code>.</p>
 </section>
@@ -58,7 +58,7 @@
 <rect x="30" y="248" width="132" height="72" fill="#5c9bd6" stroke="#284f78" stroke-width="2"/>
 <rect x="30" y="296" width="132" height="24" fill="#4a86bd" opacity="0.8"/>
 <polygon points="102,296 450,330 450,314 102,279" fill="#8ec0e8" stroke="#284f78" stroke-width="2"/>
-<line x1="102" y1="355" x2="450" y2="355" stroke="#607080" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="230" y="374" class="small">54 mm audited free length</text>
+<line x1="102" y1="355" x2="450" y2="355" stroke="#607080" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="230" y="374" class="small">48 mm audited free length</text>
 <line x1="450" y1="314" x2="450" y2="330" stroke="#a52d2d" stroke-width="3"/><text x="459" y="325" class="small">t = 2.8 mm</text>
 <path d="M450 330 q-30 28 -80 28" fill="none" stroke="#a52d2d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/><text x="392" y="391" class="small">8 mm design deflection</text>
 <text x="560" y="245" class="small">I = <tspan id="svgI">—</tspan> mm⁴</text>
@@ -78,7 +78,7 @@
 </tbody></table>
 <h2>Interpretation notes</h2>
 <p class="small">The stock-layout estimate assumes identical finished pieces cut in sequence from one board: <code>stock = pieces × finished length + (pieces − 1) × kerf + end trim</code>. It is a planning estimate, not a sawing instruction for a specific machine. Measure actual kerf with scrap because blade geometry, tooth set, and cutting technique change the effective kerf.</p>
-<p class="small">The cantilever calculation is the classical small-deflection rectangular-beam estimate. Real printed parts are anisotropic and sensitive to layer orientation, material batch, temperature, print density, and root geometry. The generated design is audited at 2.8 mm thickness, 54 mm free length, 8 mm deflection, and approximately 1.152% maximum surface strain. Always flex a printed finger gradually on scrap before use.</p>
+<p class="small">The cantilever calculation is the classical small-deflection rectangular-beam estimate. Real printed parts are anisotropic and sensitive to layer orientation, material batch, temperature, print density, and root geometry. The generated design is audited at 2.8 mm thickness, 48 mm free length, 8 mm deflection, and approximately 1.458% maximum surface strain. Always flex a printed finger gradually on scrap before use.</p>
 <p class="small muted">This is a procedural design prototype and local calculator. It does not claim that the jig has been printed, assembled, or used on machinery.</p>
 </main>
 <script>

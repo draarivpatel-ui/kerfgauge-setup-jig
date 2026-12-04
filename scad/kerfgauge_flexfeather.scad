@@ -17,10 +17,10 @@ feather_top_bridge_thickness = 4;
 finger_count = 8;
 finger_width = 4.4;
 finger_gap = 2;
-finger_root_x = 12;
-finger_free_start_x = 16;
+finger_root_x = 22;
+finger_free_start_x = 22;
 finger_tip_x = 70;
-finger_root_center_z = 8;
+finger_root_center_z = 9.4;
 finger_tip_center_z = 2.7;
 finger_thickness = 2.8;
 finger_design_deflection = 8;
@@ -120,7 +120,7 @@ module expansion_wedge_key() {
 
 module assembly() {
   color("#e0aa45") setup_gauge_block();
-  color("#5c9bd6") translate([0, 52, 0]) flex_featherboard();
+  color("#5c9bd6") translate([0, 64, 0]) flex_featherboard();
   color("#74ad67") translate([0, -42, 0]) split_miter_runner();
   color("#c95d50") translate([0, -66, 0]) expansion_wedge_key();
 }

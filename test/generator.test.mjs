@@ -68,7 +68,7 @@ test('strict audit passes generated output with zero failures', () => {
   const report = auditDirectory(dir);
   assert.equal(report.pass, true, JSON.stringify(report.checks.filter((c) => !c.pass), null, 2));
   assert.equal(report.summary.failed, 0);
-  assert.equal(report.summary.total, 39);
+  assert.equal(report.summary.total, 40);
   assert.ok(report.summary.totalTriangles >= 200);
 });
 
@@ -91,13 +91,13 @@ test('derived mechanical parameters match design contract', () => {
   assert.ok(Math.abs(runnerSlotClearancePerSide() - 0.375) < 1e-9);
   assert.ok(Math.abs(runnerChannelClearancePerSide() - 0.35) < 1e-9);
   assert.ok(Math.abs(runnerChannelVerticalClearance() - 0.4) < 1e-9);
-  assert.equal(fingerFreeLength(), 54);
+  assert.equal(fingerFreeLength(), 48);
   assert.ok(Math.abs(fingerSideMargin() - 5.4) < 1e-9);
   assert.ok(Math.abs(fingerMomentOfInertia() - 8.049066666666665) < 1e-9);
-  assert.ok(Math.abs(fingerMaxStrainPercent() - 1.1522633744855968) < 1e-9);
+  assert.ok(Math.abs(fingerMaxStrainPercent() - 1.4583333333333333) < 1e-9);
   const stiffness = fingerStiffnessByMaterial();
-  assert.ok(Math.abs(stiffness.PLA - 0.5367271249301426) < 1e-9);
-  assert.ok(Math.abs(stiffness.PETG - 0.32203627495808557) < 1e-9);
+  assert.ok(Math.abs(stiffness.PLA - 0.7642071759259258) < 1e-9);
+  assert.ok(Math.abs(stiffness.PETG - 0.45852430555555546) < 1e-9);
   assert.ok(Math.abs(wedgeExpansionCapacity() - 19.7) < 1e-9);
   assert.ok(Math.abs(wedgeExpansionMargin() - 0.65) < 1e-9);
   assert.equal(minimumStructuralWall(), 2.8);

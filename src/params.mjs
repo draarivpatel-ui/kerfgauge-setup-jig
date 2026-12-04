@@ -25,10 +25,10 @@ const base = {
     fingerCount: 8,
     fingerWidth: 4.4,
     fingerGap: 2,
-    fingerRootX: 12,
-    fingerFreeStartX: 16,
+    fingerRootX: 22,
+    fingerFreeStartX: 22,
     fingerTipX: 70,
-    fingerRootCenterZ: 8,
+    fingerRootCenterZ: 9.4,
     fingerTipCenterZ: 2.7,
     fingerThickness: 2.8,
     designDeflection: 8,
@@ -206,7 +206,8 @@ export function validateParams(params = DEFAULT_PARAMS) {
   positive('feather.fingerGap', params.feather.fingerGap);
   if (!Number.isInteger(params.feather.fingerCount) || params.feather.fingerCount < 2) errors.push('feather.fingerCount must be an integer of at least 2');
   if (fingerSpan(params) >= params.feather.bodyWidth) errors.push('finger array must fit within the featherboard body width');
-  if (params.feather.fingerRootX >= params.feather.fingerFreeStartX) errors.push('finger root must be embedded ahead of the free-length start');
+  if (params.feather.fingerRootX > params.feather.fingerFreeStartX) errors.push('finger root must not extend past the free-length start');
+  if (params.feather.fingerRootX < params.feather.heelLength) errors.push('finger root must begin at or ahead of the heel front face so the runner channel remains clear');
   if (params.feather.fingerFreeStartX >= params.feather.fingerTipX) errors.push('finger free start must precede the tip');
   positive('runner.widthRest', params.runner.widthRest);
   positive('runner.height', params.runner.height);

@@ -152,6 +152,13 @@ export function auditDesign(params = DEFAULT_PARAMS, inspections = new Map()) {
   ));
 
   checks.push(check(
+    'runner-channel-unobstructed',
+    params.feather.fingerRootX >= params.feather.heelLength && params.feather.fingerRootCenterZ - params.feather.fingerThickness / 2 >= params.feather.channelHeight - 1e-9,
+    'finger roots begin at the heel front face above the channel roof, leaving the runner passage mechanically clear',
+    `root x ${params.feather.fingerRootX.toFixed(2)} mm, root underside z ${(params.feather.fingerRootCenterZ - params.feather.fingerThickness / 2).toFixed(2)} mm`,
+    `x >= ${params.feather.heelLength.toFixed(2)} mm and z >= ${params.feather.channelHeight.toFixed(2)} mm`
+  ));
+  checks.push(check(
     'finger-count-contract',
     params.feather.fingerCount === 8,
     'featherboard uses eight independent compliant fingers for distributed pressure',

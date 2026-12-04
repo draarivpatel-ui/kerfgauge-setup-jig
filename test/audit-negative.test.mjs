@@ -62,6 +62,18 @@ test('audit rejects runner channel narrower than the runner', () => {
   assert.ok(ids.has('runner-body-channel-clearance'));
 });
 
+test('audit rejects finger roots that obstruct the runner channel', () => {
+  const params = mutableParams();
+  params.feather.fingerRootX = 12;
+  params.feather.fingerFreeStartX = 16;
+  params.feather.fingerRootCenterZ = 8;
+  const report = auditDesign(params, new Map());
+  const ids = failingIds(report);
+  assert.equal(report.pass, false);
+  assert.ok(ids.has('parameters-valid'));
+  assert.ok(ids.has('runner-channel-unobstructed'));
+});
+
 test('audit rejects hardware dependence or missing STL set', () => {
   const params = mutableParams();
   params.mechanism.hardwareFree = false;
