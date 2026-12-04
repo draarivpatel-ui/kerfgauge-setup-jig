@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { Mesh, analyzeMesh, triangleNormal } from './geometry.mjs';
 
-export function meshToBinarySTL(mesh, headerText = 'CornerClamp 90 procedural binary STL') {
+export function meshToBinarySTL(mesh, headerText = 'KerfGauge FlexFeather procedural binary STL') {
   const header = Buffer.alloc(80, 0x20);
   header.write(headerText.slice(0, 79), 0, 'ascii');
   const body = Buffer.alloc(4 + mesh.triangles.length * 50);

@@ -253,7 +253,7 @@
     {
       "file": "setup_gauge_block.stl",
       "bytes": 3484,
-      "sha256": "693a567a0d8db54571429a41817278744dc9d547c0da26877e4594a499bd9d09",
+      "sha256": "71cc26ceacc781afbaa8dce7698ea45b0a10304935967915b4c7d8e564bfe0c3",
       "triangles": 68,
       "vertices": 36,
       "bounds": {
@@ -277,7 +277,7 @@
     {
       "file": "flex_featherboard.stl",
       "bytes": 6684,
-      "sha256": "de5365a209d2048253726c7a3a054a457597c55a33b26181dceb94fc02827112",
+      "sha256": "42076eae2b3bbee530bbaf23a886b83afd81784f8573ff7eea73258ed7a38702",
       "triangles": 132,
       "vertices": 88,
       "bounds": {
@@ -301,7 +301,7 @@
     {
       "file": "split_miter_runner.stl",
       "bytes": 1884,
-      "sha256": "87636b51bdda0b350afe6a175508200883f64d6cd664d91473d8b122c9991bd1",
+      "sha256": "0199325982a1e6e6993ba7b3f3f4812d7880dca7880bda03afa7e43989f3e0f3",
       "triangles": 36,
       "vertices": 24,
       "bounds": {
@@ -325,7 +325,7 @@
     {
       "file": "expansion_wedge_key.stl",
       "bytes": 1284,
-      "sha256": "26074a74af58d5bc708a934850387d8648a09fdbadd7d72312743b4d420269da",
+      "sha256": "822319b4b48155ab4066621853041b67dc512bfe60647567a65a412b7e5d4bfa",
       "triangles": 24,
       "vertices": 16,
       "bounds": {
