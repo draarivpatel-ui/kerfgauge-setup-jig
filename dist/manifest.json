@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "KerfGauge & FlexFeather pure-Node generator",
+  "units": "mm",
+  "deterministic": true,
+  "parameters": {
+    "schemaVersion": 1,
+    "units": "mm",
+    "product": "KerfGauge & FlexFeather",
+    "printer": {
+      "nozzleDiameter": 0.4,
+      "layerHeight": 0.2,
+      "minWallThickness": 2.4,
+      "minClearance": 0.35,
+      "bedX": 180,
+      "bedY": 180
+    },
+    "gauge": {
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "treadDepth": 12,
+      "width": 32
+    },
+    "feather": {
+      "bodyWidth": 60,
+      "heelLength": 22,
+      "baseHeight": 12,
+      "channelWidth": 19,
+      "channelHeight": 8,
+      "topBridgeThickness": 4,
+      "fingerCount": 8,
+      "fingerWidth": 4.4,
+      "fingerGap": 2,
+      "fingerRootX": 12,
+      "fingerFreeStartX": 16,
+      "fingerTipX": 70,
+      "fingerRootCenterZ": 8,
+      "fingerTipCenterZ": 2.7,
+      "fingerThickness": 2.8,
+      "designDeflection": 8,
+      "maxStrainPercent": 2,
+      "materials": {
+        "PLA": {
+          "modulus": 3500
+        },
+        "PETG": {
+          "modulus": 2100
+        }
+      }
+    },
+    "runner": {
+      "slotWidthNominal": 19.05,
+      "length": 92,
+      "widthRest": 18.3,
+      "height": 7.6,
+      "bridgeLength": 7,
+      "cheekStartX": 6,
+      "rootGap": 1.4,
+      "mouthGap": 6.8,
+      "minimumExpansionMargin": 0.3
+    },
+    "wedge": {
+      "length": 74,
+      "height": 7.2,
+      "narrowWidth": 3,
+      "wideWidth": 8.2,
+      "handleLength": 8,
+      "handleWidth": 12,
+      "handleHeight": 12
+    },
+    "mechanism": {
+      "hardwareFree": true,
+      "zeroHardware": true
+    },
+    "mesh": {
+      "keyPrecision": 6
+    }
+  },
+  "derived": {
+    "runnerSlotClearancePerSide": 0.375,
+    "runnerChannelClearancePerSide": 0.34999999999999964,
+    "runnerChannelVerticalClearance": 0.40000000000000036,
+    "fingerFreeLength": 54,
+    "fingerSlopeAngleDegrees": 5.221148529385462,
+    "fingerSideMargin": 5.399999999999999,
+    "fingerMomentOfInertia": 8.049066666666665,
+    "fingerMaxStrainPercent": 1.1522633744855968,
+    "fingerStiffnessByMaterial": {
+      "PLA": 0.5367271249301426,
+      "PETG": 0.32203627495808557
+    },
+    "wedgeExpansionCapacity": 19.7,
+    "wedgeExpansionMargin": 0.6499999999999986,
+    "minimumStructuralWall": 2.8,
+    "gaugeProfile": [
+      [
+        0,
+        0
+      ],
+      [
+        96,
+        0
+      ],
+      [
+        96,
+        12
+      ],
+      [
+        84,
+        12
+      ],
+      [
+        84,
+        10
+      ],
+      [
+        72,
+        10
+      ],
+      [
+        72,
+        8
+      ],
+      [
+        60,
+        8
+      ],
+      [
+        60,
+        6
+      ],
+      [
+        48,
+        6
+      ],
+      [
+        48,
+        5
+      ],
+      [
+        36,
+        5
+      ],
+      [
+        36,
+        4
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        24,
+        3
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "featherFingerProfile": [
+      [
+        12,
+        6.6
+      ],
+      [
+        70,
+        1.3000000000000003
+      ],
+      [
+        70,
+        4.1
+      ],
+      [
+        12,
+        9.4
+      ]
+    ],
+    "runnerCheekOutlines": {
+      "lower": [
+        [
+          6,
+          -9.15
+        ],
+        [
+          92,
+          -9.15
+        ],
+        [
+          92,
+          -3.4
+        ],
+        [
+          6,
+          -0.7
+        ]
+      ],
+      "upper": [
+        [
+          6,
+          0.7
+        ],
+        [
+          92,
+          3.4
+        ],
+        [
+          92,
+          9.15
+        ],
+        [
+          6,
+          9.15
+        ]
+      ]
+    },
+    "wedgeOutline": [
+      [
+        0,
+        -1.5
+      ],
+      [
+        74,
+        -4.1
+      ],
+      [
+        74,
+        4.1
+      ],
+      [
+        0,
+        1.5
+      ]
+    ]
+  },
+  "parts": [
+    {
+      "file": "setup_gauge_block.stl",
+      "bytes": 3484,
+      "sha256": "693a567a0d8db54571429a41817278744dc9d547c0da26877e4594a499bd9d09",
+      "triangles": 68,
+      "vertices": 36,
+      "bounds": {
+        "min": [
+          0,
+          -16,
+          0
+        ],
+        "max": [
+          96,
+          16,
+          12
+        ],
+        "size": [
+          96,
+          32,
+          12
+        ]
+      }
+    },
+    {
+      "file": "flex_featherboard.stl",
+      "bytes": 6684,
+      "sha256": "de5365a209d2048253726c7a3a054a457597c55a33b26181dceb94fc02827112",
+      "triangles": 132,
+      "vertices": 88,
+      "bounds": {
+        "min": [
+          0,
+          -30,
+          0
+        ],
+        "max": [
+          70,
+          30,
+          12
+        ],
+        "size": [
+          70,
+          60,
+          12
+        ]
+      }
+    },
+    {
+      "file": "split_miter_runner.stl",
+      "bytes": 1884,
+      "sha256": "87636b51bdda0b350afe6a175508200883f64d6cd664d91473d8b122c9991bd1",
+      "triangles": 36,
+      "vertices": 24,
+      "bounds": {
+        "min": [
+          0,
+          -9.15,
+          0
+        ],
+        "max": [
+          92,
+          9.15,
+          7.6
+        ],
+        "size": [
+          92,
+          18.3,
+          7.6
+        ]
+      }
+    },
+    {
+      "file": "expansion_wedge_key.stl",
+      "bytes": 1284,
+      "sha256": "26074a74af58d5bc708a934850387d8648a09fdbadd7d72312743b4d420269da",
+      "triangles": 24,
+      "vertices": 16,
+      "bounds": {
+        "min": [
+          0,
+          -6,
+          0
+        ],
+        "max": [
+          81.8,
+          6,
+          12
+        ],
+        "size": [
+          81.8,
+          12,
+          12
+        ]
+      }
+    }
+  ]
+}

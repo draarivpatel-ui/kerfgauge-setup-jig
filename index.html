@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KerfGauge &amp; FlexFeather offline setup calculator</title>
+<style>
+:root{color-scheme:light;--ink:#1d2733;--muted:#607080;--line:#cbd5df;--accent:#286da8;--ok:#197345;--bad:#a52d2d;--panel:#f6f8fa;--wood:#e4b968}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.45}main{max-width:1180px;margin:auto;padding:24px}h1{margin:0 0 4px;font-size:2rem}h2{margin:26px 0 10px;font-size:1.18rem}h3{margin:18px 0 6px;font-size:1rem}p{margin:7px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(290px,410px) 1fr;gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}label{display:block;font-weight:650;margin-top:12px}input{width:100%;padding:7px;border:1px solid var(--line);border-radius:7px;font:inherit}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px}.card b{display:block;font-size:1.28rem}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f5}svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}.small{font-size:.88rem}code{background:#eef2f5;padding:1px 4px;border-radius:4px}button{margin:8px 8px 0 0;border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 10px;font:inherit;cursor:pointer}button:hover{background:#eef2f5}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>KerfGauge &amp; FlexFeather</h1>
+<p class="muted">Offline kerf-compensation, blade-height step, and compliant cantilever calculator for the zero-hardware printable setup and hold-down jig kit. Every calculation runs locally in this single file.</p>
+<div class="grid">
+<section class="panel" aria-label="inputs">
+<h2 style="margin-top:0">Inputs</h2>
+<h3>Kerf and stock layout</h3>
+<div class="row"><div><label for="finishedLength">Finished part length (mm)</label><input id="finishedLength" type="number" min="1" max="2000" step="0.1" value="300"></div><div><label for="pieces">Identical pieces</label><input id="pieces" type="number" min="1" max="100" step="1" value="4"></div></div>
+<div class="row"><div><label for="kerf">Measured blade kerf (mm)</label><input id="kerf" type="number" min="0" max="8" step="0.01" value="3.2"></div><div><label for="endTrim">Total end trim allowance (mm)</label><input id="endTrim" type="number" min="0" max="100" step="0.5" value="6"></div></div>
+<h3>Setup gauge</h3>
+<label for="targetHeight">Target blade height or router depth (mm)</label><input id="targetHeight" type="number" min="0" max="30" step="0.01" value="8">
+<h3>FlexFeather cantilever</h3>
+<div class="row"><div><label for="modulus">Material modulus E (MPa)</label><input id="modulus" type="number" min="500" max="6000" step="10" value="3500"></div><div><label for="thickness">Finger thickness t (mm)</label><input id="thickness" type="number" min="1" max="8" step="0.05" value="2.8"></div></div>
+<button type="button" data-e="3500">PLA preset</button><button type="button" data-e="2100">PETG preset</button>
+<div class="row"><div><label for="width">Finger width b (mm)</label><input id="width" type="number" min="1" max="20" step="0.05" value="4.4"></div><div><label for="length">Free length L (mm)</label><input id="length" type="number" min="10" max="120" step="0.5" value="54"></div></div>
+<div class="row"><div><label for="deflection">Design deflection δ (mm)</label><input id="deflection" type="number" min="0" max="25" step="0.1" value="8"></div><div><label for="fingerCount">Active fingers</label><input id="fingerCount" type="number" min="1" max="12" step="1" value="8"></div></div>
+<p class="small muted">Cantilever equations: <code>I = b·t³/12</code>, <code>k = 3·E·I / L³</code>, <code>εmax = 3·t·δ / (2·L²)</code>.</p>
+</section>
+<section>
+<div class="cards">
+<div class="card"><span>Minimum rough stock</span><b id="stock">—</b><span class="small muted">with end trim and kerf loss</span></div>
+<div class="card"><span>Nearest gauge step</span><b id="gauge">—</b><span class="small muted" id="gaugeError">—</span></div>
+<div class="card"><span>Single-finger stiffness</span><b id="stiffness">—</b><span class="small muted">k = 3EI/L³</span></div>
+<div class="card"><span>Maximum surface strain</span><b id="strain">—</b><span class="small muted">design limit &lt; 2.0%</span></div>
+</div>
+<h2>Live calculation summary</h2>
+<table><tbody id="summary"></tbody></table>
+</section>
+</div>
+<h2>Geometry diagram</h2>
+<svg viewBox="0 0 760 430" role="img" aria-label="KerfGauge stepped block, compliant finger beam, and expanding miter runner geometry diagram">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#607080"/></marker></defs>
+<text x="30" y="28" font-weight="700">Stepped metric setup gauge</text>
+<polygon points="30,150 318,150 318,78 282,78 282,93 246,93 246,108 210,108 210,123 174,123 174,135 138,135 138,142 102,142 102,146 66,146 66,150" fill="#e4b968" stroke="#7a5520" stroke-width="2"/>
+<line x1="30" y1="164" x2="318" y2="164" stroke="#607080" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="142" y="181" class="small">96 mm total, eight 12 mm datum lands</text>
+<text x="47" y="137" class="small">2</text><text x="83" y="133" class="small">3</text><text x="119" y="129" class="small">4</text><text x="155" y="119" class="small">5</text><text x="191" y="104" class="small">6</text><text x="227" y="89" class="small">8</text><text x="259" y="74" class="small">10</text><text x="294" y="59" class="small">12</text>
+<text x="390" y="28" font-weight="700">Miter-slot runner cross-section</text>
+<rect x="415" y="48" width="190.5" height="95.25" fill="#eef2f5" stroke="#607080" stroke-width="2"/>
+<rect x="420" y="60" width="84" height="76" fill="#74ad67" stroke="#315e2d" stroke-width="2"/>
+<rect x="516" y="60" width="84" height="76" fill="#74ad67" stroke="#315e2d" stroke-width="2"/>
+<polygon points="504,60 516,60 516,136 508,136" fill="#c95d50" stroke="#7d2e27" stroke-width="2"/>
+<line x1="415" y1="153" x2="605.5" y2="153" stroke="#607080" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="448" y="171" class="small">19.05 mm standard slot</text>
+<text x="420" y="196" class="small">rest runner 18.30 mm → 0.375 mm per side</text>
+<text x="30" y="228" font-weight="700">FlexFeather cantilever side profile</text>
+<rect x="30" y="248" width="132" height="72" fill="#5c9bd6" stroke="#284f78" stroke-width="2"/>
+<rect x="30" y="296" width="132" height="24" fill="#4a86bd" opacity="0.8"/>
+<polygon points="102,296 450,330 450,314 102,279" fill="#8ec0e8" stroke="#284f78" stroke-width="2"/>
+<line x1="102" y1="355" x2="450" y2="355" stroke="#607080" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="230" y="374" class="small">54 mm audited free length</text>
+<line x1="450" y1="314" x2="450" y2="330" stroke="#a52d2d" stroke-width="3"/><text x="459" y="325" class="small">t = 2.8 mm</text>
+<path d="M450 330 q-30 28 -80 28" fill="none" stroke="#a52d2d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/><text x="392" y="391" class="small">8 mm design deflection</text>
+<text x="560" y="245" class="small">I = <tspan id="svgI">—</tspan> mm⁴</text>
+<text x="560" y="268" class="small">force/finger = <tspan id="svgForce">—</tspan> N</text>
+<text x="560" y="291" class="small">array force ≈ <tspan id="svgArrayForce">—</tspan> N</text>
+<text x="560" y="314" class="small">strain margin: <tspan id="svgMargin">—</tspan></text>
+</svg>
+<h2>Design constants</h2>
+<table><thead><tr><th>Feature</th><th>Nominal value</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Gauge steps</td><td>2, 3, 4, 5, 6, 8, 10, 12 mm</td><td>Common table-saw blade heights and router-bit depths</td></tr>
+<tr><td>Miter slot</td><td>19.05 mm nominal</td><td>Standard 3/4 inch miter slot width</td></tr>
+<tr><td>Runner at rest</td><td>18.30 mm</td><td>0.375 mm per-side insertion clearance</td></tr>
+<tr><td>Runner channel</td><td>19.00 × 8.00 mm</td><td>0.35 mm lateral and 0.40 mm vertical clearance around the printed runner</td></tr>
+<tr><td>Fingers</td><td>8 × (4.4 mm wide × 2.8 mm thick)</td><td>Distributed compliant pressure with 2.0 mm air gaps</td></tr>
+<tr><td>Minimum structural wall</td><td>2.4 mm</td><td>Conservative FDM structural target for a 0.4 mm nozzle</td></tr>
+<tr><td>Bed envelope</td><td>180 × 180 mm</td><td>Each printable part fits this compact bed footprint</td></tr>
+</tbody></table>
+<h2>Interpretation notes</h2>
+<p class="small">The stock-layout estimate assumes identical finished pieces cut in sequence from one board: <code>stock = pieces × finished length + (pieces − 1) × kerf + end trim</code>. It is a planning estimate, not a sawing instruction for a specific machine. Measure actual kerf with scrap because blade geometry, tooth set, and cutting technique change the effective kerf.</p>
+<p class="small">The cantilever calculation is the classical small-deflection rectangular-beam estimate. Real printed parts are anisotropic and sensitive to layer orientation, material batch, temperature, print density, and root geometry. The generated design is audited at 2.8 mm thickness, 54 mm free length, 8 mm deflection, and approximately 1.152% maximum surface strain. Always flex a printed finger gradually on scrap before use.</p>
+<p class="small muted">This is a procedural design prototype and local calculator. It does not claim that the jig has been printed, assembled, or used on machinery.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const steps=[2,3,4,5,6,8,10,12];
+const $=id=>document.getElementById(id);
+const ids=['finishedLength','pieces','kerf','endTrim','targetHeight','modulus','thickness','width','length','deflection','fingerCount'];
+const inputs=ids.map($);
+const fmt=(n,d=2)=>`${n.toFixed(d)} mm`;
+function row(name,value,state){return `<tr><th>${name}</th><td>${value}</td><td class="${state==='PASS'?'ok':state==='FAIL'?'bad':''}">${state}</td></tr>`}
+function calc(){
+ const v=Object.fromEntries(ids.map(id=>[id,Number($(id).value)||0]));
+ const pitch=v.finishedLength+v.kerf;
+ const kerfLoss=Math.max(0,v.pieces-1)*v.kerf;
+ const stock=v.pieces*v.finishedLength+kerfLoss+v.endTrim;
+ const lower=[...steps].reverse().find(s=>s<=v.targetHeight);
+ const upper=steps.find(s=>s>=v.targetHeight);
+ const nearest=steps.reduce((best,s)=>Math.abs(s-v.targetHeight)<Math.abs(best-v.targetHeight)?s:best,steps[0]);
+ const gaugeErr=nearest-v.targetHeight;
+ const exact=steps.includes(v.targetHeight);
+ const I=v.width*Math.pow(v.thickness,3)/12;
+ const k=3*v.modulus*I/Math.pow(v.length,3);
+ const force=k*v.deflection;
+ const strain=100*3*v.thickness*v.deflection/(2*Math.pow(v.length,2));
+ const arrayForce=force*v.fingerCount;
+ $('stock').textContent=fmt(stock,1);
+ $('gauge').textContent=fmt(nearest,0);
+ $('gaugeError').textContent=exact?'exact step':`${gaugeErr>0?'+':''}${gaugeErr.toFixed(2)} mm from target; lower ${lower??'none'}, upper ${upper??'none'}`;
+ $('stiffness').textContent=`${k.toFixed(3)} N/mm`;
+ $('strain').textContent=`${strain.toFixed(3)}%`;
+ $('strain').className=strain<2?'ok':'bad';
+ $('svgI').textContent=I.toFixed(3);
+ $('svgForce').textContent=force.toFixed(2);
+ $('svgArrayForce').textContent=arrayForce.toFixed(1);
+ $('svgMargin').textContent=`${(2-strain).toFixed(3)} percentage points`;
+ const rows=[
+  row('Repeated layout pitch per piece',fmt(pitch),pitch>v.finishedLength?'PASS':'CHECK'),
+  row('Total kerf loss inside the piece sequence',fmt(kerfLoss),kerfLoss>=0?'PASS':'FAIL'),
+  row('End trim allowance included in rough stock',fmt(v.endTrim),v.endTrim>=0?'PASS':'FAIL'),
+  row('Gauge coverage',lower!==undefined||upper!==undefined?`lower ${lower??'—'} mm, upper ${upper??'—'} mm`:'outside 2..12 mm steps',lower!==undefined||upper!==undefined?'PASS':'FAIL'),
+  row('Target-height match',exact?'exact generated step':`${fmt(Math.abs(gaugeErr))} nearest-step residual`,exact?'PASS':'CHECK'),
+  row('Cantilever second moment of area',`${I.toFixed(3)} mm⁴`,I>0?'PASS':'FAIL'),
+  row('Single-finger force at entered deflection',`${force.toFixed(2)} N`,force>0?'PASS':'CHECK'),
+  row('Ideal active-array force',`${arrayForce.toFixed(2)} N`,arrayForce>=15?'PASS':'CHECK'),
+  row('Maximum cantilever surface strain',`${strain.toFixed(3)}%`,strain<2?'PASS':'FAIL'),
+  row('Modeled finger thickness against 2.4 mm structural target',fmt(v.thickness),v.thickness>=2.4?'PASS':'FAIL'),
+  row('Generated runner rest clearance','0.375 mm per side in 19.05 mm slot','PASS'),
+  row('Generated largest-part bed requirement','96 × 60 mm maximum XY extent','PASS')
+ ];
+ $('summary').innerHTML=rows.join('');
+}
+inputs.forEach(x=>x.addEventListener('input',calc));
+document.querySelectorAll('[data-e]').forEach(button=>button.addEventListener('click',()=>{$('modulus').value=button.dataset.e;calc()}));
+calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "kerfgauge-setup-jig",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-dependency parametric blade-height setup gauge and compliant miter-slot featherboard jig kit",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate.mjs",
+    "audit": "node src/audit.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "CC0-1.0"
+}
