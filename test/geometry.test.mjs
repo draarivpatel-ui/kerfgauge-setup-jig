@@ -21,3 +21,11 @@ test('generator models dovetail positive retention and evaluates real assembly p
   assert.match(source, /wedge-at-clearance-insertion-position/);
   assert.match(source, /rotate\(\(180\.0, 0\.0, 0\.0\)\)/);
 });
+test('generator performs a deterministic wedge insertion sweep and positive-stop check', () => {
+  assert.match(source, /def wedge_insertion_sweep/);
+  assert.match(source, /collisionCount/);
+  assert.match(source, /minimumClearanceMm/);
+  assert.match(source, /def wedge_retention_stop/);
+  assert.match(source, /handleFlareBeyondKeyPerSideMm/);
+  assert.match(source, /insertionClearanceDepthMm": 45\.0/);
+});

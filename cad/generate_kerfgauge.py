@@ -63,9 +63,9 @@ PARAMS = {
         "narrowWidth": 3.0,
         "wideWidth": 8.2,
         "handleLength": 8.0,
-        "handleWidth": 8.2,
+        "handleWidth": 12.0,
         "handleHeight": 12.0,
-        "insertionTipXInRunner": 54.9,
+        "insertionClearanceDepthMm": 45.0,
     },
     "mechanism": {"hardwareFree": True, "zeroHardware": True},
     "mesh": {"circleSegments": 64},
@@ -277,20 +277,23 @@ def wedge_outline(params=PARAMS):
 def build_wedge_use(params=PARAMS):
     w = params["wedge"]
     # Extrude the unified key+handle footprint once, then cut the key portion down.
-    # This avoids coplanar union seams between the tapered key and pull handle.
-    xjoint = w["length"] - 0.2
+    # The flared handle is a real positive shoulder rather than a friction-only end.
+    handle_half = w["handleWidth"] / 2.0
+    wide_half = w["wideWidth"] / 2.0
     footprint = [
         (0.0, -w["narrowWidth"] / 2.0),
-        (w["length"], -w["wideWidth"] / 2.0),
-        (w["length"] + w["handleLength"], -w["wideWidth"] / 2.0),
-        (w["length"] + w["handleLength"], w["wideWidth"] / 2.0),
-        (w["length"], w["wideWidth"] / 2.0),
+        (w["length"], -wide_half),
+        (w["length"], -handle_half),
+        (w["length"] + w["handleLength"], -handle_half),
+        (w["length"] + w["handleLength"], handle_half),
+        (w["length"], handle_half),
+        (w["length"], wide_half),
         (0.0, w["narrowWidth"] / 2.0),
     ]
     full = extrude_xy(footprint, 0.0, w["handleHeight"], "unified expansion key footprint")
     key_height_cut = box(
-        (xjoint + 0.2, w["wideWidth"] + 2.0, w["handleHeight"] - w["height"] + 0.2),
-        (-0.1, -w["wideWidth"] / 2.0 - 1.0, w["height"]),
+        (w["length"] + 0.1, max(w["handleWidth"], w["wideWidth"]) + 2.0, w["handleHeight"] - w["height"] + 0.2),
+        (-0.1, -max(w["handleWidth"], w["wideWidth"]) / 2.0 - 1.0, w["height"]),
     )
     return subtract_all(full, [key_height_cut], "expansion wedge key height transition")
 
@@ -319,13 +322,100 @@ def finger_stiffness(params=PARAMS):
     }
 
 
+def runner_split_gap_width(x, params=PARAMS):
+    r = params["runner"]
+    span = r["length"] - r["cheekStartX"]
+    return r["rootGap"] + (r["mouthGap"] - r["rootGap"]) * (x - r["cheekStartX"]) / span
+
+
+def wedge_width_at(u, params=PARAMS):
+    w = params["wedge"]
+    return w["narrowWidth"] + (w["wideWidth"] - w["narrowWidth"]) * u / w["length"]
+
+
+def wedge_clearance_tip_x(params=PARAMS):
+    return params["runner"]["length"] - params["wedge"]["insertionClearanceDepthMm"]
+
+
+def wedge_insertion_sweep(params=PARAMS, depth_step_mm=0.25, station_step_mm=0.02):
+    r = params["runner"]
+    w = params["wedge"]
+    travel = w["insertionClearanceDepthMm"]
+    depth_steps = int(round(travel / depth_step_mm))
+    station_steps = int(round((r["length"] - r["cheekStartX"]) / station_step_mm))
+    minimum = float("inf")
+    minimum_at = None
+    sample_count = 0
+    collision_count = 0
+    for depth_index in range(depth_steps + 1):
+        depth = depth_index * depth_step_mm
+        tip_x = r["length"] - depth
+        for station_index in range(station_steps + 1):
+            x = r["cheekStartX"] + station_index * station_step_mm
+            wedge_u = x - tip_x
+            if wedge_u < -1e-9 or wedge_u > w["length"] + 1e-9:
+                continue
+            clearance = (runner_split_gap_width(x, params) - wedge_width_at(wedge_u, params)) / 2.0
+            sample_count += 1
+            if clearance < minimum:
+                minimum = clearance
+                minimum_at = {
+                    "insertionDepthMm": depth,
+                    "runnerStationXmm": x,
+                    "wedgeStationUmm": wedge_u,
+                    "perSideClearanceMm": clearance,
+                }
+            if clearance < -1e-9:
+                collision_count += 1
+    result = {
+        "insertionClearanceDepthMm": travel,
+        "finalTipXInRunnerMm": wedge_clearance_tip_x(params),
+        "depthStepMm": depth_step_mm,
+        "stationStepMm": station_step_mm,
+        "sampleCount": sample_count,
+        "collisionCount": collision_count,
+        "minimumClearanceMm": minimum,
+        "minimumClearanceAt": minimum_at,
+        "requiredMinimumClearanceMm": 0.25,
+        "targetMaximumMinimumClearanceMm": 0.35,
+    }
+    if collision_count != 0 or not (0.25 <= minimum <= 0.35):
+        raise RuntimeError("wedge insertion sweep failed: " + json.dumps(canonical(result), sort_keys=True))
+    return result
+
+
+def wedge_retention_stop(params=PARAMS):
+    w = params["wedge"]
+    r = params["runner"]
+    result = {
+        "positiveAxialStop": True,
+        "handleWidthMm": w["handleWidth"],
+        "runnerMouthGapMm": r["mouthGap"],
+        "handleShoulderOverlapPerSideMm": (w["handleWidth"] - r["mouthGap"]) / 2.0,
+        "handleFlareBeyondKeyPerSideMm": (w["handleWidth"] - w["wideWidth"]) / 2.0,
+        "handleHeightMm": w["handleHeight"],
+        "runnerHeightMm": r["height"],
+        "handleHeightAboveRunnerMm": w["handleHeight"] - r["height"],
+    }
+    valid = (
+        result["handleShoulderOverlapPerSideMm"] >= params["printer"]["minClearance"]
+        and result["handleFlareBeyondKeyPerSideMm"] > 0.0
+        and result["handleHeightAboveRunnerMm"] > 0.0
+    )
+    if not valid:
+        raise RuntimeError("wedge positive retention stop is not geometrically positive")
+    return result
+
+
 def assembly_probes(params=PARAMS):
     feather = build_featherboard_use(params)
     runner = build_runner_use(params)
     wedge = build_wedge_use(params)
     center_y = params["feather"]["bodyWidth"] / 2.0
-    runner_world = runner.translate((params["feather"]["channelStartX"], center_y, 0.0))
-    wedge_world = wedge.translate((params["wedge"]["insertionTipXInRunner"], center_y, 0.0))
+    runner_origin_x = params["feather"]["channelStartX"]
+    wedge_tip_x_in_runner = wedge_clearance_tip_x(params)
+    runner_world = runner.translate((runner_origin_x, center_y, 0.0))
+    wedge_world = wedge.translate((runner_origin_x + wedge_tip_x_in_runner, center_y, 0.0))
     runner_channel_hit = intersect(runner_world, feather, "runner/channel assembly probe")
     wedge_runner_hit = intersect(wedge_world, runner_world, "wedge/runner insertion probe")
     runner_gap = runner_world.min_gap(feather, 5.0)
@@ -343,7 +433,8 @@ def assembly_probes(params=PARAMS):
         "assembly": "wedge-at-clearance-insertion-position",
         "intersectionVolumeMm3": wedge_runner_hit.volume(),
         "minimumGapMm": wedge_gap,
-        "wedgeTipXInRunnerMm": params["wedge"]["insertionTipXInRunner"],
+        "wedgeTipXInRunnerMm": wedge_tip_x_in_runner,
+        "insertionDepthMm": params["wedge"]["insertionClearanceDepthMm"],
     }]
 
 
@@ -539,6 +630,8 @@ def generate(output_dir, params=PARAMS):
     out.mkdir(parents=True, exist_ok=True)
     parts = build_parts(params)
     probes = assembly_probes(params)
+    insertion_sweep = wedge_insertion_sweep(params)
+    retention_stop = wedge_retention_stop(params)
     entries = {}
     for file_name in ("setup_gauge_block.stl", "flex_featherboard.stl", "split_miter_runner.stl", "expansion_wedge_key.stl"):
         part = parts[file_name]
@@ -561,6 +654,8 @@ def generate(output_dir, params=PARAMS):
         "positiveRetentionOverlapPerSideMm": (params["runner"]["maximumWidthRest"] - params["feather"]["channelOpeningWidth"]) / 2.0,
         "runnerExpansionCapacityMm": params["runner"]["maximumWidthRest"] + (params["wedge"]["wideWidth"] - params["runner"]["mouthGap"]),
         "runnerExpansionMarginMm": params["runner"]["maximumWidthRest"] + (params["wedge"]["wideWidth"] - params["runner"]["mouthGap"]) - params["runner"]["slotWidthNominal"],
+        "wedgeInsertionMinimumClearanceMm": insertion_sweep["minimumClearanceMm"],
+        "wedgePositiveStopShoulderPerSideMm": retention_stop["handleShoulderOverlapPerSideMm"],
         "fingerFreeLengthMm": finger_free_length(params),
         "fingerMomentOfInertiaMm4": finger_moment_of_inertia(params),
         "fingerMaxStrainPercent": finger_max_strain_percent(params),
@@ -582,8 +677,10 @@ def generate(output_dir, params=PARAMS):
         "assembly": {
             "runnerInChannel": True,
             "wedgeInRunnerAtInsertionPosition": True,
-            "positiveRetention": "dovetail runner shoulders are 1.35 mm per side wider than the channel mouth; the closed x=3 mm channel end is the positive longitudinal stop",
+            "positiveRetention": "dovetail runner shoulders are 1.35 mm per side wider than the channel mouth; the closed x=3 mm channel end is the positive longitudinal stop; the flared wedge handle is the positive over-insertion stop",
             "probes": probes,
+            "wedgeInsertionSweep": insertion_sweep,
+            "wedgeRetentionStop": retention_stop,
         },
         "printContract": {
             "singleShell": True,

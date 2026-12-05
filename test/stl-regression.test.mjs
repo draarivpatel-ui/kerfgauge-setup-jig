@@ -59,4 +59,15 @@ test('dimensions contract records exact print, assembly, and positive-retention 
   assert.equal(dims.assembly.wedgeInRunnerAtInsertionPosition, true);
   assert.equal(dims.assembly.probes.length, 2);
   for (const p of dims.assembly.probes) assert.equal(p.intersectionVolumeMm3, 0);
+  const sweep = dims.assembly.wedgeInsertionSweep;
+  assert.equal(sweep.collisionCount, 0);
+  assert.ok(sweep.minimumClearanceMm >= 0.25 && sweep.minimumClearanceMm <= 0.35);
+  assert.equal(sweep.insertionClearanceDepthMm, 45);
+  assert.equal(sweep.depthStepMm, 0.25);
+  assert.equal(sweep.stationStepMm, 0.02);
+  assert.ok(sweep.sampleCount > 100000);
+  const stop = dims.assembly.wedgeRetentionStop;
+  assert.equal(stop.positiveAxialStop, true);
+  assert.ok(stop.handleShoulderOverlapPerSideMm >= 0.35);
+  assert.ok(stop.handleFlareBeyondKeyPerSideMm > 0);
 });

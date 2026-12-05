@@ -44,8 +44,10 @@ wedge_height = 7.2;
 wedge_narrow_width = 3;
 wedge_wide_width = 8.2;
 wedge_handle_length = 8;
+wedge_handle_width = 12;
 wedge_handle_height = 12;
-wedge_insertion_tip_x = 54.9;
+wedge_insertion_clearance_depth = 45;
+wedge_insertion_tip_x = runner_length-wedge_insertion_clearance_depth;
 $fn = 64;
 
 module setup_gauge_block() {
@@ -91,15 +93,15 @@ module split_miter_runner() { rotate([180,0,0]) translate([0,0,-runner_height]) 
 module expansion_wedge_key() {
   difference() {
     linear_extrude(height=wedge_handle_height)
-      polygon([[0,-wedge_narrow_width/2],[wedge_length,-wedge_wide_width/2],[wedge_length+wedge_handle_length,-wedge_wide_width/2],[wedge_length+wedge_handle_length,wedge_wide_width/2],[wedge_length,wedge_wide_width/2],[0,wedge_narrow_width/2]]);
-    translate([-0.1,0,wedge_height]) cube([wedge_length+0.1,wedge_wide_width+2,wedge_handle_height-wedge_height+0.2],center=false);
+      polygon([[0,-wedge_narrow_width/2],[wedge_length,-wedge_wide_width/2],[wedge_length,-wedge_handle_width/2],[wedge_length+wedge_handle_length,-wedge_handle_width/2],[wedge_length+wedge_handle_length,wedge_handle_width/2],[wedge_length,wedge_handle_width/2],[wedge_length,wedge_wide_width/2],[0,wedge_narrow_width/2]]);
+    translate([-0.1,-(wedge_handle_width+2)/2,wedge_height]) cube([wedge_length+0.1,wedge_handle_width+2,wedge_handle_height-wedge_height+0.2],center=false);
   }
 }
 module runner_in_channel() {
   translate([channel_start_x,feather_body_width/2,0]) split_miter_runner_use();
 }
 module wedge_in_runner() {
-  translate([wedge_insertion_tip_x,feather_body_width/2,0]) expansion_wedge_key();
+  translate([channel_start_x+wedge_insertion_tip_x,feather_body_width/2,0]) expansion_wedge_key();
 }
 module assembly() {
   color("#5c9bd6") flex_featherboard_use();

@@ -39,8 +39,31 @@ export function auditDirectory(outputDir) {
   const probes = dims.assembly?.probes ?? [];
   checks.push(check('assembly-probe-count', probes.length === 2, 'runner/channel and wedge/runner assembly probes exist', probes.length, 2));
   checks.push(check('assembly-zero-interference', probes.every((p) => p.intersectionVolumeMm3 === 0), 'nominal runner/channel and insertion wedge/runner assemblies have zero positive-volume interference', probes.map((p) => p.intersectionVolumeMm3), 'all zero'));
-  checks.push(check('wedge-insertion-gap', (probes[1]?.minimumGapMm ?? 0) >= 0.2, 'insertion-position wedge has positive clearance before the expansion stroke', probes[1]?.minimumGapMm, '>= 0.2'));
-  checks.push(check('assembly-documentation', dims.assembly?.runnerInChannel === true && dims.assembly?.wedgeInRunnerAtInsertionPosition === true && /dovetail/.test(dims.assembly?.positiveRetention ?? ''), 'dimensions document the real assembled stack and positive dovetail/end-stop retention', dims.assembly?.positiveRetention, 'dovetail positive retention'));
+  checks.push(check('wedge-insertion-gap', (probes[1]?.minimumGapMm ?? 0) >= 0.25, 'insertion-position wedge mesh probe has positive clearance before the expansion stroke', probes[1]?.minimumGapMm, '>= 0.25'));
+  const sweep = dims.assembly?.wedgeInsertionSweep ?? {};
+  checks.push(check(
+    'wedge-insertion-sweep-clearance',
+    sweep.collisionCount === 0 && sweep.minimumClearanceMm >= 0.25 && sweep.minimumClearanceMm <= 0.35,
+    'deterministic wedge insertion sweep over the 45 mm clearance travel has zero collisions and 0.25..0.35 mm minimum per-side clearance',
+    [sweep.sampleCount, sweep.collisionCount, sweep.minimumClearanceMm],
+    'samples > 100000, 0 collisions, 0.25..0.35 mm'
+  ));
+  checks.push(check(
+    'wedge-insertion-sweep-deterministic-grid',
+    sweep.insertionClearanceDepthMm === 45 && sweep.depthStepMm === 0.25 && sweep.stationStepMm === 0.02 && sweep.sampleCount > 100000,
+    'insertion sweep uses the deterministic 0.25 mm depth and 0.02 mm station grid across the full clearance travel',
+    [sweep.insertionClearanceDepthMm, sweep.depthStepMm, sweep.stationStepMm, sweep.sampleCount],
+    [45, 0.25, 0.02, '> 100000']
+  ));
+  const stop = dims.assembly?.wedgeRetentionStop ?? {};
+  checks.push(check(
+    'wedge-positive-retention-stop',
+    stop.positiveAxialStop === true && stop.handleShoulderOverlapPerSideMm >= 0.35 && stop.handleFlareBeyondKeyPerSideMm > 0,
+    'flared wedge handle forms a positive over-insertion stop independent of friction',
+    [stop.handleShoulderOverlapPerSideMm, stop.handleFlareBeyondKeyPerSideMm, stop.handleHeightAboveRunnerMm],
+    'positive shoulder overlap, flare, and height rise'
+  ));
+  checks.push(check('assembly-documentation', dims.assembly?.runnerInChannel === true && dims.assembly?.wedgeInRunnerAtInsertionPosition === true && /dovetail/.test(dims.assembly?.positiveRetention ?? '') && /over-insertion stop/.test(dims.assembly?.positiveRetention ?? ''), 'dimensions document the real assembled stack, positive dovetail/end-stop retention, and wedge stop', dims.assembly?.positiveRetention, 'dovetail and positive over-insertion stop'));
   return finish(checks);
 }
 function finish(checks) {

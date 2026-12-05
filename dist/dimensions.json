@@ -1,12 +1,12 @@
 {
   "artifacts": {
-    "expansion_wedge_key.stl": "30fef4bfb45fe4ec79456664fb886302d2884ac498c5dff610de13e87b6843b3",
+    "expansion_wedge_key.stl": "0bcfcfcda905e74befc4e72a2959c699f5d0466085a8656ecfd1fed15e324cc8",
     "flex_featherboard.stl": "d58fd8361c9c1c5d847c3dc9a336f865cf27c336818dad138d4cc493daa8dfc3",
     "setup_gauge_block.stl": "006fdf0090a844b7218e59e65a2d05ab75fa8313a8dc4664da5c08fdee2adb73",
     "split_miter_runner.stl": "b58b7fa62a37ddbfa1d975b94ab51bf9e51cda08ccd4d35c60adfff49ad73242"
   },
   "assembly": {
-    "positiveRetention": "dovetail runner shoulders are 1.35 mm per side wider than the channel mouth; the closed x=3 mm channel end is the positive longitudinal stop",
+    "positiveRetention": "dovetail runner shoulders are 1.35 mm per side wider than the channel mouth; the closed x=3 mm channel end is the positive longitudinal stop; the flared wedge handle is the positive over-insertion stop",
     "probes": [
       {
         "assembly": "runner-in-positive-retention-channel",
@@ -20,13 +20,41 @@
       },
       {
         "assembly": "wedge-at-clearance-insertion-position",
+        "insertionDepthMm": 45.0,
         "intersectionVolumeMm3": 0.0,
-        "minimumGapMm": 0.484518,
-        "wedgeTipXInRunnerMm": 54.9
+        "minimumGapMm": 0.312462,
+        "wedgeTipXInRunnerMm": 47.0
       }
     ],
     "runnerInChannel": true,
-    "wedgeInRunnerAtInsertionPosition": true
+    "wedgeInRunnerAtInsertionPosition": true,
+    "wedgeInsertionSweep": {
+      "collisionCount": 0,
+      "depthStepMm": 0.25,
+      "finalTipXInRunnerMm": 47.0,
+      "insertionClearanceDepthMm": 45.0,
+      "minimumClearanceAt": {
+        "insertionDepthMm": 45.0,
+        "perSideClearanceMm": 0.318919,
+        "runnerStationXmm": 92.0,
+        "wedgeStationUmm": 45.0
+      },
+      "minimumClearanceMm": 0.318919,
+      "requiredMinimumClearanceMm": 0.25,
+      "sampleCount": 203761,
+      "stationStepMm": 0.02,
+      "targetMaximumMinimumClearanceMm": 0.35
+    },
+    "wedgeRetentionStop": {
+      "handleFlareBeyondKeyPerSideMm": 1.9,
+      "handleHeightAboveRunnerMm": 4.4,
+      "handleHeightMm": 12.0,
+      "handleShoulderOverlapPerSideMm": 2.6,
+      "handleWidthMm": 12.0,
+      "positiveAxialStop": true,
+      "runnerHeightMm": 7.6,
+      "runnerMouthGapMm": 6.8
+    }
   },
   "coordinateSystem": "right-handed millimetres; printable STL orientation has +Z upward and zmin=0",
   "derived": {
@@ -184,6 +212,7 @@
       ]
     ],
     "runnerSlotClearancePerSideMm": 0.375,
+    "wedgeInsertionMinimumClearanceMm": 0.318919,
     "wedgeOutlineMm": [
       [
         0.0,
@@ -201,7 +230,8 @@
         0.0,
         1.5
       ]
-    ]
+    ],
+    "wedgePositiveStopShoulderPerSideMm": 2.6
   },
   "generator": {
     "deterministic": true,
@@ -286,9 +316,9 @@
     "wedge": {
       "handleHeight": 12.0,
       "handleLength": 8.0,
-      "handleWidth": 8.2,
+      "handleWidth": 12.0,
       "height": 7.2,
-      "insertionTipXInRunner": 54.9,
+      "insertionClearanceDepthMm": 45.0,
       "length": 74.0,
       "narrowWidth": 3.0,
       "wideWidth": 8.2
@@ -296,13 +326,13 @@
   },
   "parts": {
     "expansion_wedge_key.stl": {
-      "bytes": 1484,
+      "bytes": 1684,
       "id": "tapered-expansion-wedge-key",
       "printMetrics": {
         "bboxMm": {
           "max": [
             82.0,
-            8.2,
+            12.0,
             12.0
           ],
           "min": [
@@ -312,44 +342,44 @@
           ],
           "size": [
             82.0,
-            8.2,
+            12.0,
             12.0
           ]
         },
-        "bedContactAreaMm2": 479.999991,
+        "bedContactAreaMm2": 510.400015,
         "downwardFacingAreaAboveBedMm2": 0.0,
-        "firstLayerAreaMm2": 479.999991,
+        "firstLayerAreaMm2": 510.400015,
         "firstLayerIslandCount": 1,
         "firstLayerSliceZMm": 0.05,
         "shellCount": 1,
-        "surfaceAreaMm2": 2378.544331,
+        "surfaceAreaMm2": 2529.617527,
         "unsupportedHorizontalUndersideAreaMm2": 0.0,
         "unsupportedOverhangAreaMm2": 0.0,
-        "volumeMm3": 3774.814123,
+        "volumeMm3": 4135.680029,
         "watertight": true,
         "windingConsistent": true,
         "zMinMm": 0.0
       },
-      "sha256": "30fef4bfb45fe4ec79456664fb886302d2884ac498c5dff610de13e87b6843b3",
-      "triangles": 28,
+      "sha256": "0bcfcfcda905e74befc4e72a2959c699f5d0466085a8656ecfd1fed15e324cc8",
+      "triangles": 32,
       "useBboxMm": {
         "max": [
           82.0,
-          4.1,
+          6.0,
           12.0
         ],
         "min": [
           0.0,
-          -4.1,
+          -6.0,
           0.0
         ],
         "size": [
           82.0,
-          8.2,
+          12.0,
           12.0
         ]
       },
-      "vertices": 16
+      "vertices": 18
     },
     "flex_featherboard.stl": {
       "bytes": 9084,
