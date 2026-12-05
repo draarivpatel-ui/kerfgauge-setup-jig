@@ -77,4 +77,4 @@ Woodworking machinery can cause severe injury. This documentation does not certi
 
 ## License
 
-CC0-1.0. See the package metadata and listing draft before republication.
+MIT. See the LICENSE file and listing draft before republication.
